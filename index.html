@@ -92,6 +92,15 @@
       --accent-dk: #D04E82;
       --accent-lt: #FFDCE8;
     }
+    body.wheel {
+      --bg:        #EFF7FF;
+      --dot:       #D6E9FB;
+      --soft:      #E6F1FD;
+      --line:      #CFE2F7;
+      --accent:    #5B9FE0;
+      --accent-dk: #3F84C8;
+      --accent-lt: #D6E9FF;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Fredoka', ui-rounded, -apple-system, 'Segoe UI', sans-serif;
@@ -255,6 +264,64 @@
     .maps-link { font-size: 0.88rem; color: var(--accent-dk); font-weight: 600; text-decoration: none; }
     .hidden { display: none !important; }
 
+    /* Decider wheel: its own dock tab with three sub-tabs (wheel / the list / history) */
+    .segment.three { grid-template-columns: repeat(3, 1fr); }
+    .wheel-card { background: var(--card); border-radius: 26px; padding: 16px 14px 22px; box-shadow: 0 6px 24px var(--shadow);
+                  display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .wheel-card .pill-row { justify-content: center; }
+    .wheel-stage { position: relative; width: min(100%, 380px); padding-top: 16px; }
+    .wheel-rim { border-radius: 50%; aspect-ratio: 1; box-shadow: 0 7px 0 var(--accent-dk), 0 16px 28px var(--shadow); background: var(--soft); }
+    #wheel-disc { display: block; width: 100%; height: 100%; border-radius: 50%; cursor: pointer; will-change: transform; }
+    #wheel-disc text { font-family: inherit; font-weight: 600; fill: var(--ink); pointer-events: none; }
+    .wheel-pointer { position: absolute; top: 0; left: 50%; width: 40px; height: 46px; margin-left: -20px; z-index: 2; pointer-events: none;
+                     filter: drop-shadow(0 3px 0 rgba(74,51,64,0.18)); }
+    .wheel-hub { position: absolute; left: 50%; top: calc(50% + 8px); width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%);
+                 border-radius: 50%; border: 2.5px solid var(--ink); background: #FFFDF7; cursor: pointer; padding: 0; z-index: 2;
+                 box-shadow: 0 3px 0 rgba(74,51,64,0.22); transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1); -webkit-tap-highlight-color: transparent; }
+    .wheel-hub:active { transform: translate(-50%, -50%) scale(0.92); }
+    .wheel-hub svg { display: block; width: 100%; height: 100%; }
+    .wheel-stage.spinning .wheel-hub { animation: hub-wiggle 0.5s ease-in-out infinite alternate; }
+    @keyframes hub-wiggle { from { transform: translate(-50%, -50%) rotate(-8deg); } to { transform: translate(-50%, -50%) rotate(8deg); } }
+    .wheel-note { font-size: 0.88rem; color: var(--ink-mid); text-align: center; }
+    .btn-spin { font-size: 1.15rem; padding: 14px 34px; }
+
+    .row-list { display: flex; flex-direction: column; gap: 8px; }
+    .row { background: var(--card); border-radius: 18px; box-shadow: 0 2px 8px var(--shadow); display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; }
+    .row.off .row-main { opacity: 0.5; }
+    .row-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; background: none; border: none; padding: 4px; text-align: left;
+                font: inherit; color: inherit; cursor: pointer; border-radius: 12px; }
+    div.row-main { cursor: default; }
+    .row-emoji { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: var(--soft); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .row-text { min-width: 0; flex: 1; }
+    .row-text > span { display: block; }
+    .row-text .item-place { white-space: normal; }
+    .row-x { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; border: none; background: var(--soft); color: var(--ink-mid); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .row-x:hover { color: #D9534F; }
+    .switch { width: 46px; height: 28px; flex-shrink: 0; border-radius: 999px; border: none; background: var(--line); position: relative; cursor: pointer; transition: background 0.2s; }
+    .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff;
+                     box-shadow: 0 1px 4px var(--shadow); transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
+    .switch.on { background: var(--accent); }
+    .switch.on::after { transform: translateX(18px); }
+    .quick { background: var(--card); border-radius: 22px; padding: 14px; box-shadow: 0 6px 24px var(--shadow); display: flex; flex-direction: column; gap: 12px; }
+    .quick .pill.opt.selected { box-shadow: 0 3px 0 var(--accent-dk); }
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick-chip { background: var(--card); border: 2.5px dashed var(--line); border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 0.88rem; font-weight: 600;
+                  color: var(--ink); cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: border-color 0.2s, transform 0.2s; }
+    .quick-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .quick-chip.all { border-style: solid; border-color: var(--accent); color: var(--accent-dk); }
+    .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .stat { background: var(--card); border-radius: 18px; padding: 12px 14px; box-shadow: 0 2px 8px var(--shadow); min-width: 0; }
+    .stat b { display: block; font-size: 1.15rem; font-weight: 700; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .stat span { font-size: 0.78rem; font-weight: 600; color: var(--ink-mid); }
+    .pick { text-align: center; }
+    .pick-art { width: 84px; height: 84px; margin: 0 auto 6px; animation: bob 3s ease-in-out infinite; }
+    .pick-art svg { width: 100%; height: 100%; }
+    .pick-kicker { font-size: 0.85rem; font-weight: 600; color: var(--ink-mid); }
+    .pick-name { font-size: 1.7rem; font-weight: 700; line-height: 1.15; margin: 4px 0 6px; overflow-wrap: anywhere; }
+    .pick-detail { font-size: 1rem; color: var(--ink-mid); margin-bottom: 8px; overflow-wrap: anywhere; }
+    .pick .sheet-actions { justify-content: center; margin-top: 16px; }
+    @media (prefers-reduced-motion: reduce) { .wheel-stage.spinning .wheel-hub, .pick-art { animation: none; } }
+
     .storage-note { font-size: 0.82rem; color: var(--ink-mid); text-align: center; margin-top: 26px; }
 
     /* Toast */
@@ -291,12 +358,60 @@
         <div class="list-sub" id="list-sub"></div>
       </div>
     </div>
-    <button class="btn-primary" onclick="openSheet()">＋ Add</button>
+    <button class="btn-primary" onclick="addClick()">＋ Add</button>
   </div>
-  <div class="board" id="board"></div>
 
-  <div class="section-label">📝 Want to try <small id="wish-count"></small></div>
-  <div class="shelf" id="shelf"></div>
+  <div id="list-view">
+    <div class="board" id="board"></div>
+
+    <div class="section-label">📝 Want to try <small id="wish-count"></small></div>
+    <div class="shelf" id="shelf"></div>
+  </div>
+
+  <!-- Decider wheel -->
+  <div id="wheel-view" class="hidden">
+    <div class="segment three">
+      <button type="button" id="wt-spin" onclick="setWheelTab('spin')">🎡 Wheel</button>
+      <button type="button" id="wt-list" onclick="setWheelTab('list')">📝 The list</button>
+      <button type="button" id="wt-history" onclick="setWheelTab('history')">🕘 History</button>
+    </div>
+
+    <div id="wheel-spin">
+      <div class="wheel-card">
+        <div class="pill-row" id="wheel-filters"></div>
+        <div class="wheel-stage" id="wheel-stage">
+          <svg class="wheel-pointer" viewBox="0 0 40 46" aria-hidden="true">
+            <path d="M20 43L5 17a15 15 0 1 1 30 0z" fill="var(--accent)" stroke="#4A3340" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="20" cy="15" r="5" fill="#FFFDF7" stroke="#4A3340" stroke-width="2"/>
+          </svg>
+          <div class="wheel-rim"><svg id="wheel-disc" viewBox="0 0 320 320" onclick="spinWheel()" role="img" aria-label="Decider wheel"></svg></div>
+          <button type="button" class="wheel-hub" onclick="spinWheel()" aria-label="Spin the wheel">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="14" cy="18" r="2.6" fill="#4A3340"/><circle cx="26" cy="18" r="2.6" fill="#4A3340"/>
+              <path d="M16.5 23q3.5 3.5 7 0" stroke="#4A3340" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <ellipse cx="9.5" cy="23.5" rx="3.2" ry="1.9" fill="#FF9AA8" opacity="0.75"/><ellipse cx="30.5" cy="23.5" rx="3.2" ry="1.9" fill="#FF9AA8" opacity="0.75"/>
+            </svg>
+          </button>
+        </div>
+        <button class="btn-primary btn-spin" id="spin-btn" onclick="spinWheel()">Spin the wheel</button>
+        <div class="wheel-note" id="wheel-note"></div>
+      </div>
+    </div>
+
+    <div id="wheel-list" class="hidden">
+      <div class="row-list" id="wheel-options"></div>
+      <div class="section-label">⚡ Quick add from our lists</div>
+      <div class="quick">
+        <div class="pill-row" id="quick-lists"></div>
+        <div class="quick-chips" id="quick-chips"></div>
+      </div>
+    </div>
+
+    <div id="wheel-history" class="hidden">
+      <div class="stat-row" id="history-stats"></div>
+      <div class="row-list" id="history-rows"></div>
+    </div>
+  </div>
 
   <div class="storage-note" id="storage-note"></div>
 </main>
@@ -359,6 +474,52 @@
       <button class="btn-danger" id="delete-btn" onclick="deleteItem()">Delete</button>
       <button class="btn-ghost" onclick="closeSheet()">Cancel</button>
       <button class="btn-primary" id="save-btn" onclick="saveItem()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Wheel: add places (one per line) / edit one -->
+<div class="overlay" id="wheel-overlay" onclick="if (event.target === this) closeWheelSheet()">
+  <div class="sheet">
+    <h3 id="ws-title"></h3>
+    <div class="form-group">
+      <div class="label">What is it?</div>
+      <div class="pill-row" id="ws-kinds"></div>
+    </div>
+    <div class="form-group" id="ws-bulk">
+      <label for="ws-lines">Places — one per line</label>
+      <textarea id="ws-lines" rows="6" placeholder="The Glenmore - $10 spritzes 4–6pm&#10;Din Tai Fung&#10;Picnic at the park"></textarea>
+      <div class="list-sub">Add the deal or a note after a dash, e.g. “Place - $10 margs Thursdays”.</div>
+    </div>
+    <div id="ws-single">
+      <div class="form-group">
+        <label for="ws-name">Place</label>
+        <input type="text" id="ws-name" />
+      </div>
+      <div class="form-group">
+        <label for="ws-detail">Deal or note (optional)</label>
+        <input type="text" id="ws-detail" placeholder="e.g. $10 spritzes, 4–6pm weekdays" />
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn-danger" id="ws-delete" onclick="deleteWheelOption()">Delete</button>
+      <button class="btn-ghost" onclick="closeWheelSheet()">Cancel</button>
+      <button class="btn-primary" id="ws-save" onclick="saveWheelSheet()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Wheel: what it landed on -->
+<div class="overlay" id="pick-overlay" onclick="if (event.target === this) closePick()">
+  <div class="sheet pick">
+    <div class="pick-art" id="pick-art"></div>
+    <div class="pick-kicker">The wheel has spoken</div>
+    <div class="pick-name" id="pick-name"></div>
+    <div class="pick-detail" id="pick-detail"></div>
+    <a id="pick-maps" class="maps-link hidden" target="_blank" rel="noopener">📍 Open in Maps</a>
+    <div class="sheet-actions">
+      <button class="btn-ghost" onclick="closePick(); spinWheel()">Spin again</button>
+      <button class="btn-primary" id="pick-lock" onclick="lockPick()">Lock it in 🎉</button>
     </div>
   </div>
 </div>
@@ -458,6 +619,21 @@
       <path d="M30 26.5q2 2.5 4 0" stroke="#4A3340" stroke-width="1.8" stroke-linecap="round" fill="none"/>
       <ellipse cx="22.5" cy="27" rx="2.6" ry="1.5" fill="#FF6F91" opacity="0.6"/><ellipse cx="41.5" cy="27" rx="2.6" ry="1.5" fill="#FF6F91" opacity="0.6"/>
     </svg>`,
+    wheel: `<svg viewBox="0 0 64 64" aria-hidden="true">
+      <ellipse cx="32" cy="60" rx="18" ry="3" fill="#000" opacity="0.07"/>
+      <path d="M32 34L32 10A24 24 0 0 1 52.8 22Z" fill="#FF9AA8" stroke="#4A3340" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M32 34L52.8 22A24 24 0 0 1 52.8 46Z" fill="#FFE38A" stroke="#4A3340" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M32 34L52.8 46A24 24 0 0 1 32 58Z" fill="#B6E8A6" stroke="#4A3340" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M32 34L32 58A24 24 0 0 1 11.2 46Z" fill="#A9D3FF" stroke="#4A3340" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M32 34L11.2 46A24 24 0 0 1 11.2 22Z" fill="#D9C8FA" stroke="#4A3340" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M32 34L11.2 22A24 24 0 0 1 32 10Z" fill="#FFC48C" stroke="#4A3340" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="32" cy="34" r="24" fill="none" stroke="#4A3340" stroke-width="2.5"/>
+      <circle cx="32" cy="34" r="11" fill="#FFFDF7" stroke="#4A3340" stroke-width="2.2"/>
+      <circle cx="28.5" cy="33" r="1.7" fill="#4A3340"/><circle cx="35.5" cy="33" r="1.7" fill="#4A3340"/>
+      <path d="M30 36.3q2 2 4 0" stroke="#4A3340" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      <ellipse cx="25.8" cy="36.6" rx="2" ry="1.2" fill="#FF9AA8" opacity="0.8"/><ellipse cx="38.2" cy="36.6" rx="2" ry="1.2" fill="#FF9AA8" opacity="0.8"/>
+      <path d="M32 16l-6-11h12z" fill="#5B9FE0" stroke="#4A3340" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>`,
   };
 
   const LISTS = {
@@ -476,6 +652,16 @@
     happyhour: { short: 'Happy Hr', title: 'Happy Hour Index', noun: 'happy hour', emoji: '🍹', nameLabel: 'Happy hour', placeholder: 'e.g. $10 spritzes, 4–6pm weekdays',
                  place: 'e.g. The Glenmore, The Rocks', ordered: 'e.g. 2 Aperol spritzes, a jug of margs, fries' },
   };
+  /* The decider wheel sits in the dock next to the lists, but is not a tier list */
+  const WHEEL = { short: 'Wheel', title: 'The Decider Wheel' };
+  const TABS = { ...LISTS, wheel: WHEEL };
+  const KINDS = {
+    happyhour:  { label: 'Happy hour', emoji: '🍹' },
+    restaurant: { label: 'Restaurant', emoji: '🍽️' },
+    other:      { label: 'Something else', emoji: '✨' },
+  };
+  const WHEEL_COLORS = ['#FF9AA8', '#FFC48C', '#FFE38A', '#B6E8A6', '#A9D3FF', '#D9C8FA'];
+
   /* ---- Photo wall: every .jpg in wall/ named 01, 02, 03… — bump WALL_COUNT when adding more ---- */
   const WALL_COUNT = 16;
   const wallPhotos = Array.from({ length: WALL_COUNT }, (_, i) => `wall/${String(i + 1).padStart(2, '0')}.jpg`);
@@ -511,7 +697,7 @@
   const SUGAR = ['0%', '25%', '50%', '75%', '100%'];
   const ICE = ['No ice', 'Less', 'Regular', 'Hot'];
 
-  let currentList = LISTS[localStorage.getItem('last_list')] ? localStorage.getItem('last_list') : 'dumplings';
+  let currentList = TABS[localStorage.getItem('last_list')] ? localStorage.getItem('last_list') : 'dumplings';
   let allItems = [];
   let editing = null;          // item being edited, or null when adding
   let form = {};               // sheet state for pill-based fields
@@ -553,8 +739,6 @@
     };
   }
 
-  store.subscribe(items => { allItems = items; render(); });
-
   /* ---- Scoring: each person's tier → average → combined tier ---- */
   function avgScore(ratings) {
     const vals = Object.values(ratings || {}).filter(t => TIER_SCORE[t]).map(t => TIER_SCORE[t]);
@@ -569,8 +753,8 @@
   /* ---- Navigation ---- */
   /* ---- Bottom dock, built from LISTS so a new list only needs its LISTS + ART entries ---- */
   const dock = document.getElementById('dock');
-  dock.style.setProperty('--n', Object.keys(LISTS).length);
-  dock.innerHTML = Object.entries(LISTS).map(([key, cfg]) =>
+  dock.style.setProperty('--n', Object.keys(TABS).length);
+  dock.innerHTML = Object.entries(TABS).map(([key, cfg]) =>
     `<button id="nav-${key}" onclick="showList('${key}')" aria-label="${cfg.title}">${ART[key]}<span>${cfg.short}</span></button>`).join('');
 
   window.showList = function(name) {
@@ -593,18 +777,23 @@
   }
 
   function render() {
+    const isWheel = currentList === 'wheel';
+    document.getElementById('list-view').classList.toggle('hidden', isWheel);
+    document.getElementById('wheel-view').classList.toggle('hidden', !isWheel);
+    document.getElementById('logo-art').innerHTML = ART[currentList];
+    document.getElementById('list-art').innerHTML = ART[currentList];
+    document.getElementById('storage-note').textContent = store.shared
+      ? '☁️ Synced between both phones'
+      : '📱 Saved on this device only — add a Firebase config to share it';
+    if (isWheel) return renderWheel();
+
     const cfg = LISTS[currentList];
     const items = allItems.filter(i => i.list === currentList);
     const tried = items.filter(i => i.tried !== false && combinedTier(i.ratings));
     const wishes = items.filter(i => !tried.includes(i));
 
-    document.getElementById('logo-art').innerHTML = ART[currentList];
-    document.getElementById('list-art').innerHTML = ART[currentList];
     document.getElementById('list-title').textContent = cfg.title;
     document.getElementById('list-sub').textContent = `${tried.length} ranked · ${wishes.length} on the wishlist`;
-    document.getElementById('storage-note').textContent = store.shared
-      ? '☁️ Synced between both phones'
-      : '📱 Saved on this device only — add a Firebase config to share it';
 
     document.getElementById('board').innerHTML = TIERS.map(t => {
       const inTier = tried
@@ -880,10 +1069,335 @@
     showToast('Deleted');
   };
 
+  /* ================= Decider wheel =================
+     Places and locked-in picks live in the same `items` collection as the lists
+     (list: 'wheel', type: 'option' | 'spin'), so they sync with the existing Firestore rules. */
+  const disc = document.getElementById('wheel-disc');
+  let wheelTab = 'spin';        // 'spin' | 'list' | 'history'
+  let wheelFilter = 'all';      // 'all' or a KINDS key
+  let quickList = 'happyhour';  // which list the quick-add chips come from
+  let quickCands = [];
+  let wheelOpts = [];           // what is drawn on the wheel right now
+  let wheelRot = 0, spinning = false, picked = null;
+  let wheelEditing = null, wheelKind = 'happyhour';
+
+  const wheelDocs = type => allItems.filter(i => i.list === 'wheel' && i.type === type);
+  const byCreated = (a, b) => (a.createdAt || 0) - (b.createdAt || 0);
+  const kindOf = o => KINDS[o.kind] ? o.kind : 'other';
+  const isOn = o => o.on !== false;
+
+  window.addClick = () => currentList === 'wheel' ? window.openWheelSheet() : window.openSheet();
+  window.setWheelTab = t => { wheelTab = t; render(); };
+  window.setWheelFilter = k => { if (!spinning) { wheelFilter = k; render(); } };
+
+  function renderWheel() {
+    const options = wheelDocs('option').sort(byCreated);
+    const spins = wheelDocs('spin').sort((a, b) => byCreated(b, a));
+    const live = options.filter(isOn);
+    document.getElementById('list-title').textContent = WHEEL.title;
+    document.getElementById('list-sub').textContent = `${live.length} on the wheel · ${spins.length} pick${spins.length === 1 ? '' : 's'} locked in`;
+    ['spin', 'list', 'history'].forEach(t => {
+      document.getElementById('wt-' + t).classList.toggle('active', wheelTab === t);
+      document.getElementById('wheel-' + t).classList.toggle('hidden', wheelTab !== t);
+    });
+    renderWheelSpin(live);
+    renderWheelList(options, spins);
+    renderWheelHistory(spins);
+  }
+
+  function renderWheelSpin(live) {
+    if (spinning) return;       // a sync mid-spin must not redraw the wheel under the pointer
+    const kinds = Object.keys(KINDS).filter(k => live.some(o => kindOf(o) === k));
+    if (wheelFilter !== 'all' && !kinds.includes(wheelFilter)) wheelFilter = 'all';
+    document.getElementById('wheel-filters').innerHTML = kinds.length > 1
+      ? [['all', '🎡 Everything'], ...kinds.map(k => [k, `${KINDS[k].emoji} ${KINDS[k].label}`])].map(([k, label]) =>
+          `<button type="button" class="pill opt ${wheelFilter === k ? 'selected' : ''}" onclick="setWheelFilter('${k}')">${label}</button>`).join('')
+      : '';
+    wheelOpts = wheelFilter === 'all' ? live : live.filter(o => kindOf(o) === wheelFilter);
+    drawDisc();
+    document.getElementById('wheel-note').textContent =
+      wheelOpts.length >= 2 ? `${wheelOpts.length} places in the running — tap the wheel or the button`
+      : wheelOpts.length === 1 ? 'Only one place on the wheel — add another to make it a contest'
+      : 'Nothing on the wheel yet — add your happy hours and restaurants in “The list”';
+  }
+
+  function drawDisc() {
+    const n = wheelOpts.length, C = 160, R = 154;
+    if (!n) {
+      disc.innerHTML = `<circle cx="${C}" cy="${C}" r="${R}" fill="var(--soft)" stroke="#4A3340" stroke-width="3"/>
+        <circle cx="${C}" cy="${C}" r="${R - 22}" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 9" stroke-linecap="round"/>`;
+      return;
+    }
+    const a = 360 / n;
+    const pt = deg => { const t = (deg - 90) * Math.PI / 180; return `${(C + R * Math.cos(t)).toFixed(2)} ${(C + R * Math.sin(t)).toFixed(2)}`; };
+    const stroke = n > 16 ? 1.5 : 2.2;
+    const fs = Math.max(9, Math.min(15, (2 * Math.PI * 100 / n) * 0.6));
+    disc.innerHTML = wheelOpts.map((o, i) => {
+      // Six colours in turn; when the last slice would match the first, borrow another
+      const fill = WHEEL_COLORS[n > 1 && i === n - 1 && i % 6 === 0 ? 3 : i % 6];
+      const shape = n === 1
+        ? `<circle cx="${C}" cy="${C}" r="${R}" fill="${fill}"/>`
+        : `<path d="M${C} ${C}L${pt(i * a)}A${R} ${R} 0 ${a > 180 ? 1 : 0} 1 ${pt((i + 1) * a)}Z" fill="${fill}" stroke="#4A3340" stroke-width="${stroke}" stroke-linejoin="round"/>`;
+      return `${shape}<text data-fit="97" transform="rotate(${((i + 0.5) * a - 90).toFixed(2)} ${C} ${C})" x="${C + R - 12}" y="${C}" dy="0.35em" text-anchor="end" font-size="${fs.toFixed(1)}">${esc(o.name)}</text>`;
+    }).join('') + `<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#4A3340" stroke-width="3"/>`;
+    fitLabels();
+  }
+
+  // Fit each label between the hub and the rim: wrap long names onto two lines, then shrink, then trim
+  // (only measurable while the wheel is visible)
+  function fitLabels() {
+    if (!disc.getBoundingClientRect().width) return;
+    const canWrap = wheelOpts.length <= 12;      // slices get too thin for two lines after that
+    disc.querySelectorAll('text[data-fit]').forEach(t => {
+      const max = +t.dataset.fit, full = t.textContent;
+      const lines = () => t.children.length ? [...t.children] : [t];
+      const tooLong = () => lines().some(l => l.getComputedTextLength() > max);
+      if (tooLong() && canWrap && full.includes(' ')) {
+        let cut = -1;
+        for (let k = 0; k < full.length; k++) {
+          if (full[k] === ' ' && (cut < 0 || Math.abs(k - full.length / 2) < Math.abs(cut - full.length / 2))) cut = k;
+        }
+        const x = t.getAttribute('x');
+        t.innerHTML = `<tspan x="${x}" dy="-0.2em">${esc(full.slice(0, cut))}</tspan><tspan x="${x}" dy="1.1em">${esc(full.slice(cut + 1))}</tspan>`;
+      }
+      let fs = parseFloat(t.getAttribute('font-size'));
+      while (fs > 10 && tooLong()) t.setAttribute('font-size', fs -= 0.5);
+      lines().forEach(l => {
+        let s = l.textContent;
+        while (s.length > 3 && l.getComputedTextLength() > max) { s = s.slice(0, -1).trimEnd(); l.textContent = s + '…'; }
+      });
+    });
+  }
+  document.fonts?.ready.then(() => { if (currentList === 'wheel' && !spinning) drawDisc(); });
+
+  const randInt = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+
+  window.spinWheel = function() {
+    if (spinning) return;
+    if (wheelOpts.length < 2) {
+      showToast('Put at least two places on the wheel');
+      if (wheelTab !== 'list') window.setWheelTab('list');
+      return;
+    }
+    const opts = wheelOpts, i = randInt(opts.length), a = 360 / opts.length;
+    // Turn so slice i (centred (i + 0.5) × a clockwise from the top) stops under the pointer, a little off-centre
+    const land = (360 - ((i + 0.5) * a + (Math.random() - 0.5) * a * 0.7) + 360) % 360;
+    wheelRot = Math.ceil(wheelRot / 360) * 360 + 360 * (5 + randInt(3)) + land;
+    const ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 400 : 4600;
+    spinning = true;
+    document.getElementById('wheel-stage').classList.add('spinning');
+    document.getElementById('spin-btn').textContent = 'Spinning…';
+    disc.style.transition = `transform ${ms}ms cubic-bezier(0.14, 0.8, 0.14, 1)`;
+    disc.style.transform = `rotate(${wheelRot}deg)`;
+    setTimeout(() => {
+      spinning = false;
+      document.getElementById('wheel-stage').classList.remove('spinning');
+      document.getElementById('spin-btn').textContent = 'Spin the wheel';
+      showPick(opts[i]);
+    }, ms + 120);
+  };
+
+  function showPick(o) {
+    picked = o;
+    const source = o.sourceId && allItems.find(i => i.id === o.sourceId);
+    document.getElementById('pick-art').innerHTML = ART[kindOf(o) === 'happyhour' ? 'happyhour' : LISTS[o.sourceList] ? o.sourceList : 'wheel'];
+    document.getElementById('pick-name').textContent = o.name;
+    document.getElementById('pick-detail').textContent = o.detail || '';
+    const maps = document.getElementById('pick-maps');
+    maps.classList.toggle('hidden', !source?.mapsUrl);
+    maps.href = source?.mapsUrl || '#';
+    document.getElementById('pick-overlay').classList.add('open');
+  }
+  window.closePick = function() {
+    document.getElementById('pick-overlay').classList.remove('open');
+    picked = null;
+    if (currentList === 'wheel') render();      // catch up on anything that synced mid-spin
+  };
+  window.lockPick = async function() {
+    if (!picked) return;
+    const o = picked;
+    try {
+      await store.add({ list: 'wheel', type: 'spin', name: o.name, detail: o.detail || '', kind: kindOf(o), optionId: o.id, createdAt: Date.now() });
+      window.closePick();
+      showToast(`Locked in — ${o.name} 🎉`);
+    } catch (e) {
+      alert('Failed to save: ' + e.message);
+    }
+  };
+
+  /* ---- The list: everything that can go on the wheel ---- */
+  function optionRow(o, count) {
+    const sub = [o.detail, count ? `picked ×${count}` : ''].filter(Boolean).join(' · ');
+    return `
+      <div class="row${isOn(o) ? '' : ' off'}">
+        <button type="button" class="row-main" onclick="openWheelSheet('${o.id}')">
+          <span class="row-emoji">${KINDS[kindOf(o)].emoji}</span>
+          <span class="row-text"><span class="item-name">${esc(o.name)}</span>${sub ? `<span class="item-place">${esc(sub)}</span>` : ''}</span>
+        </button>
+        <button type="button" class="switch${isOn(o) ? ' on' : ''}" role="switch" aria-checked="${isOn(o)}" aria-label="On the wheel" onclick="toggleWheelOption('${o.id}')"></button>
+      </div>`;
+  }
+
+  // A list entry as a wheel place: the venue is the name, what we had there is the note
+  function toOption(i) {
+    return { name: (i.place || i.name || '').trim(), detail: i.place ? (i.name || '').trim() : '',
+             kind: i.list === 'happyhour' ? 'happyhour' : 'restaurant', sourceId: i.id, sourceList: i.list };
+  }
+
+  function renderWheelList(options, spins) {
+    const counts = {};
+    spins.forEach(s => { counts[s.optionId] = (counts[s.optionId] || 0) + 1; });
+    document.getElementById('wheel-options').innerHTML = options.length
+      ? options.map(o => optionRow(o, counts[o.id])).join('')
+      : '<div class="shelf-empty">Nothing on the list yet — tap ＋ Add and paste in your happy hours and restaurants 🍹</div>';
+
+    document.getElementById('quick-lists').innerHTML = Object.entries(LISTS).map(([key, cfg]) =>
+      `<button type="button" class="pill opt ${quickList === key ? 'selected' : ''}" onclick="setQuickList('${key}')">${cfg.emoji} ${cfg.short}</button>`).join('');
+    const haveIds = new Set(options.map(o => o.sourceId).filter(Boolean));
+    const haveNames = new Set(options.map(o => (o.name || '').trim().toLowerCase()));
+    quickCands = [];
+    allItems.filter(i => i.list === quickList).sort(byCreated).map(toOption).forEach(c => {
+      const key = c.name.toLowerCase();
+      if (!c.name || haveIds.has(c.sourceId) || haveNames.has(key)) return;
+      haveNames.add(key);       // several entries from the same place make one chip
+      quickCands.push(c);
+    });
+    const cfg = LISTS[quickList];
+    document.getElementById('quick-chips').innerHTML = quickCands.length
+      ? (quickCands.length > 1 ? `<button type="button" class="quick-chip all" onclick="quickAdd()">＋ Add all ${quickCands.length}</button>` : '')
+        + quickCands.map((c, idx) => `<button type="button" class="quick-chip" onclick="quickAdd(${idx})">＋ ${esc(c.name)}</button>`).join('')
+      : `<span class="wheel-note">${allItems.some(i => i.list === quickList) ? `Every ${cfg.noun} spot is already on the list` : `Nothing in the ${cfg.title} yet`} ${cfg.emoji}</span>`;
+  }
+
+  window.setQuickList = k => { quickList = k; render(); };
+  window.quickAdd = async function(idx) {
+    const adding = idx === undefined ? [...quickCands] : [quickCands[idx]].filter(Boolean);
+    try {
+      await Promise.all(adding.map((c, n) => store.add({ ...c, list: 'wheel', type: 'option', on: true, createdAt: Date.now() + n })));
+      showToast(adding.length === 1 ? `${adding[0].name} is on the wheel 🎡` : `Added ${adding.length} places 🎡`);
+    } catch (e) {
+      alert('Failed to save: ' + e.message);
+    }
+  };
+  window.toggleWheelOption = id => {
+    const o = allItems.find(i => i.id === id);
+    if (o) store.update(id, { on: !isOn(o) }).catch(e => alert('Failed to save: ' + e.message));
+  };
+
+  function renderKindPills() {
+    document.getElementById('ws-kinds').innerHTML = Object.entries(KINDS).map(([k, cfg]) =>
+      `<button type="button" class="pill opt ${wheelKind === k ? 'selected' : ''}" onclick="pickWheelKind('${k}')">${cfg.emoji} ${cfg.label}</button>`).join('');
+  }
+  window.pickWheelKind = k => { wheelKind = k; renderKindPills(); };
+
+  window.openWheelSheet = function(id) {
+    wheelEditing = id ? allItems.find(i => i.id === id) : null;
+    wheelKind = wheelEditing ? kindOf(wheelEditing) : wheelFilter !== 'all' ? wheelFilter : 'happyhour';
+    document.getElementById('ws-title').textContent = wheelEditing ? '🎡 Edit place' : '🎡 Add to the wheel';
+    document.getElementById('ws-bulk').classList.toggle('hidden', !!wheelEditing);
+    document.getElementById('ws-single').classList.toggle('hidden', !wheelEditing);
+    document.getElementById('ws-delete').classList.toggle('hidden', !wheelEditing);
+    document.getElementById('ws-lines').value = '';
+    document.getElementById('ws-name').value = wheelEditing?.name || '';
+    document.getElementById('ws-detail').value = wheelEditing?.detail || '';
+    renderKindPills();
+    document.getElementById('wheel-overlay').classList.add('open');
+    if (!wheelEditing) document.getElementById('ws-lines').focus();
+  };
+  window.closeWheelSheet = function() {
+    document.getElementById('wheel-overlay').classList.remove('open');
+    wheelEditing = null;
+  };
+
+  // "Place - deal" per line; leading bullets and numbers from a pasted list are dropped
+  function parseLines(text) {
+    return text.split('\n').map(line => {
+      const clean = line.replace(/^\s*(?:[-•*·]|\d+[.)])\s+/, '').trim();
+      const m = clean.match(/^(.*?)\s+[-–—]\s+(.*)$/);
+      return m ? { name: m[1].trim(), detail: m[2].trim() } : { name: clean, detail: '' };
+    }).filter(o => o.name);
+  }
+
+  window.saveWheelSheet = async function() {
+    const saveBtn = document.getElementById('ws-save');
+    try {
+      if (wheelEditing) {
+        const name = document.getElementById('ws-name').value.trim();
+        if (!name) { document.getElementById('ws-name').focus(); return; }
+        saveBtn.disabled = true;
+        await store.update(wheelEditing.id, { name, detail: document.getElementById('ws-detail').value.trim(), kind: wheelKind });
+        showToast('Saved ✨');
+      } else {
+        const have = new Set(wheelDocs('option').map(o => (o.name || '').trim().toLowerCase()));
+        const fresh = parseLines(document.getElementById('ws-lines').value).filter(o => {
+          const key = o.name.toLowerCase();
+          if (have.has(key)) return false;
+          have.add(key);
+          return true;
+        });
+        if (!fresh.length) {
+          if (document.getElementById('ws-lines').value.trim()) showToast('Already on the list');
+          document.getElementById('ws-lines').focus();
+          return;
+        }
+        saveBtn.disabled = true;
+        await Promise.all(fresh.map((o, n) => store.add({ ...o, kind: wheelKind, list: 'wheel', type: 'option', on: true, createdAt: Date.now() + n })));
+        showToast(fresh.length === 1 ? `${fresh[0].name} is on the wheel 🎡` : `Added ${fresh.length} places 🎡`);
+      }
+      window.closeWheelSheet();
+    } catch (e) {
+      alert('Failed to save: ' + e.message);
+    } finally {
+      saveBtn.disabled = false;
+    }
+  };
+
+  window.deleteWheelOption = async function() {
+    if (!wheelEditing || !confirm(`Take "${wheelEditing.name}" off the list? Past picks stay in the history.`)) return;
+    await store.remove(wheelEditing.id);
+    window.closeWheelSheet();
+    showToast('Removed');
+  };
+
+  /* ---- History: every pick we locked in ---- */
+  function fmtWhen(ts) {
+    const d = new Date(ts);
+    const opts = { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' };
+    if (d.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+    return d.toLocaleString(undefined, opts);
+  }
+
+  function renderWheelHistory(spins) {
+    const tally = {};
+    spins.forEach(s => { const k = (s.name || '').toLowerCase(); tally[k] = tally[k] || { name: s.name, n: 0 }; tally[k].n++; });
+    const top = Object.values(tally).sort((a, b) => b.n - a.n)[0];
+    document.getElementById('history-stats').innerHTML = spins.length ? `
+      <div class="stat"><b>${spins.length}</b><span>pick${spins.length === 1 ? '' : 's'} locked in</span></div>
+      <div class="stat"><b>${Object.keys(tally).length}</b><span>different place${Object.keys(tally).length === 1 ? '' : 's'}</span></div>
+      <div class="stat"><b>${esc(top.name)}</b><span>most picked · ×${top.n}</span></div>` : '';
+    document.getElementById('history-rows').innerHTML = spins.length
+      ? spins.map(s => `
+          <div class="row">
+            <div class="row-main">
+              <span class="row-emoji">${KINDS[kindOf(s)].emoji}</span>
+              <span class="row-text"><span class="item-name">${esc(s.name)}</span><span class="item-place">${esc([fmtWhen(s.createdAt), s.detail].filter(Boolean).join(' · '))}</span></span>
+            </div>
+            <button type="button" class="row-x" onclick="removeSpin('${s.id}')" aria-label="Remove from history">✕</button>
+          </div>`).join('')
+      : '<div class="shelf-empty">No picks yet — spin the wheel and lock one in 🎡</div>';
+  }
+  window.removeSpin = async function(id) {
+    const s = allItems.find(i => i.id === id);
+    if (!s || !confirm(`Remove "${s.name}" from the history?`)) return;
+    await store.remove(id);
+    showToast('Removed');
+  };
+
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     const lb = document.getElementById('lightbox');
-    if (lb.classList.contains('open')) lb.classList.remove('open'); else window.closeSheet();
+    if (lb.classList.contains('open')) lb.classList.remove('open');
+    else { window.closeSheet(); window.closeWheelSheet(); window.closePick(); }
   });
 
   /* ---- Toast ---- */
@@ -899,6 +1413,9 @@
   function esc(s) {
     return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
+
+  // Subscribed last: the device-only store calls back straight away, and render() needs everything above
+  store.subscribe(items => { allItems = items; render(); });
 
   window.showList(currentList);
 </script>
