@@ -663,7 +663,7 @@
   const WHEEL_COLORS = ['#FF9AA8', '#FFC48C', '#FFE38A', '#B6E8A6', '#A9D3FF', '#D9C8FA'];
 
   /* ---- Photo wall: every .jpg in wall/ named 01, 02, 03… — bump WALL_COUNT when adding more ---- */
-  const WALL_COUNT = 16;
+  const WALL_COUNT = 23;
   const wallPhotos = Array.from({ length: WALL_COUNT }, (_, i) => `wall/${String(i + 1).padStart(2, '0')}.jpg`);
   // Repeat the set (second pass in a different order) so the wall fills tall screens without twins side by side
   const wallOrder = [...wallPhotos, ...wallPhotos.map((_, i) => wallPhotos[(i * 7 + 5) % WALL_COUNT]), ...wallPhotos];
